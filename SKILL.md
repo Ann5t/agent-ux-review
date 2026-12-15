@@ -1,9 +1,9 @@
 ---
-name: agent-ux-review
+name: product-doctor
 description: 审查软件、网页和 AI Agent 的真实使用流程。用户说“功能都有但用不下去”“帮我实际用一遍”“看着乱，像 AI 拼出来的”时使用。适用于功能堆积、开发中期自己都不想用、界面像 Demo、用户需要频繁选择或监督 AI 的场景。Use for task-based UX reviews of agent products.
 ---
 
-# 产品体验审查
+# Product Doctor · 产品体验审查
 
 以用户原话写下一个真实意图、起点和可以停止的条件。优先选最常发生的任务。问自己，第一次接触这个产品、完全不知道团队投入了什么的人，能否毫不费力地完成眼前的事？
 

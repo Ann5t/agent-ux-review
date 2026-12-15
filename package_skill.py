@@ -4,13 +4,13 @@ import json,sys
 root=Path(__file__).resolve().parent
 dest=Path(sys.argv[1] if len(sys.argv)>1 else 'dist')
 dest.mkdir(parents=True,exist_ok=True)
-name='agent-ux-review'
+name='product-doctor'
 files=['SKILL.md','agents/openai.yaml','references/integrations.md','references/walkthrough.md']
 for plugin in [False,True]:
     out=dest/(name+('-plugin' if plugin else '')+'.zip')
     with ZipFile(out,'w',ZIP_DEFLATED) as z:
         if plugin:
-            z.writestr('.codex-plugin/plugin.json',json.dumps(dict(name=name,version='0.2.0',description='Task-based product and agent UX review',skills='./skills/'),indent=2))
+            z.writestr('.codex-plugin/plugin.json',json.dumps(dict(name=name,version='0.3.0',description='Task-based product and agent UX review',skills='./skills/'),indent=2))
         for f in files:
             z.write(root/f,('skills/' if plugin else '')+name+'/'+f)
     with ZipFile(out) as z:
