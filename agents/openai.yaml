@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent 产品体验审查"
+  short_description: "从用户第一次犹豫的地方入手，验证功能、成本和日常使用体验"
+  default_prompt: "用 $agent-ux-review 走查这个产品最常用的一条路径，找出第一次犹豫发生在哪里，给出最小改法和复测方法。"
