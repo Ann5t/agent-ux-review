@@ -10,7 +10,7 @@ for plugin in [False,True]:
     out=dest/(name+('-plugin' if plugin else '')+'.zip')
     with ZipFile(out,'w',ZIP_DEFLATED) as z:
         if plugin:
-            z.writestr('.codex-plugin/plugin.json',json.dumps(dict(name=name,version='0.3.2',description='Task-based product and agent UX review',skills='./skills/'),indent=2))
+            z.writestr('.codex-plugin/plugin.json',json.dumps(dict(name=name,version='0.3.3',description='Task-based product and agent UX review',skills='./skills/'),indent=2))
         for f in files:
             z.write(root/f,('skills/' if plugin else '')+name+'/'+f)
     with ZipFile(out) as z:
