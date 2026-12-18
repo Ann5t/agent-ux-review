@@ -39,10 +39,29 @@ python scripts/enable.py
 
 - **更新**。在技能目录核对仓库来源和本地改动。干净的官方 Git 副本可用 `git pull --ff-only`，手动安装时先比对差异。更新后复查默认指引。旧版默认指引已指向同一个技能，更新技能即可沿用，新规则无需重复追加。
 - **取消默认**。只移除个人配置中从 `<!-- product-doctor:begin -->` 到 `<!-- product-doctor:end -->` 的整段，保留技能即可按需使用。
-- **项目记录**。换机重新安装能恢复通用方法。项目自己的决定、纠偏记录和测试随项目另存。技能不会自动上传它们。
+- **项目记录**。换机重新安装能恢复通用方法。安装、更新和通用经验同步都不会上传项目记录。单独授权的 Git 自动交付只向对应项目仓库推送本次受托改动。
 - **需求访谈**。说「grill me with docs」可配合 [grill-with-docs](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs)、[grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) 和 [domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling)。未安装时使用[内置流程](references/development.md)。
 
 [Codex 全局指引](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [技能目录](https://learn.chatgpt.com/docs/build-skills)
+
+## Git 自动交付
+
+默认关闭。开启后，当前会话在受托开发或修复验证通过时，自动提交相关改动、推送对应的 GitHub 开发分支、合入 `main` 并回读两个分支。只读、暂停或限于本地时不触发。当次要求可缩小范围，例如「这次只推开发分支」。没有后台任务，不自动发布安装包。详见[交付流程](references/verified-push.md)。
+
+可以直接告诉 Codex「只为我的 owner/repo 开启 Git 自动交付」，或「为所有受托的 GitHub 项目开启 Git 自动交付」。仅在用户明确选择范围后，从已安装且信任的 Product Doctor 目录执行对应命令。也可自行运行下表中的单条命令。
+
+| 操作 | 命令 |
+| --- | --- |
+| 只查看本机授权 | `python scripts/verified_push.py --status` |
+| 只开启指定仓库，多个用空格分隔 | `python scripts/verified_push.py --enable owner/repo` |
+| 开启所有受托的 GitHub 项目 | `python scripts/verified_push.py --enable all` |
+| 撤销 Git 自动交付 | `python scripts/verified_push.py --disable` |
+
+授权存于 `$CODEX_HOME/product-doctor/verified-push.json`，默认在 `~/.codex/product-doctor/`，绑定当前安装目录。查看时退出码 0 表示已开启，1 表示未开启，2 表示需要检查。调整范围先关闭再开启。撤销也可移走该文件。启用默认技能、更新或开启通用经验同步均不会创建它。换机或更换安装目录须重新确认，勿复制旧授权。原授权因路径变化而失效时，仍可执行 `--disable`，脚本会把失效配置移到同目录的停用副本中。
+
+交付需要 Python 3.9 或更高版本，以及有相应 GitHub 读写权限的 Git，支持常规 HTTPS 和 SSH 远端。快进已有的 `main` 还需登录 [GitHub CLI](https://cli.github.com/)，使用[更新已有引用的接口](https://docs.github.com/en/rest/git/refs#update-a-reference)。脚本不存凭据。受保护分支按项目审核要求处理。
+
+若使用过独立版 verified-push，先核对用户是否同意迁移。启用并验证新入口后，备份旧技能及个人指令，只移除被替代的旧入口，保留其他自定义规则。内置开关不改变旧指令，两个入口不应同时生效。
 
 ## 通用经验同步
 

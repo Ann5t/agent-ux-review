@@ -47,9 +47,11 @@ def configure(root, home, codex, apply=False):
     matches = [p for p in paths if (p / "SKILL.md").is_file()]
     if len(matches) != 1 or matches[0].resolve() != root.resolve():
         raise ValueError("请先确认只有一份用户级 product-doctor，并从该目录运行")
-    if not all((root / "references" / name).is_file()
-               for name in ("development.md", "review.md", "verification.md",
-                            "lessons.md", "corrections.md")):
+    if not (root / "scripts/verified_push.py").is_file() or not all(
+        (root / "references" / name).is_file()
+        for name in ("development.md", "review.md", "verification.md",
+                     "lessons.md", "corrections.md", "verified-push.md")
+    ):
         raise ValueError("技能资料缺失，请先补齐安装目录")
     skill = locations[matches[0].parent.parent] + "/skills/product-doctor/SKILL.md"
     rule = guidance(skill)
