@@ -29,7 +29,7 @@ python scripts/enable.py
 
 ```markdown
 <!-- product-doctor:begin -->
-仅在软件或技能的规划、开发、修复、体验审查、验收和进度纠偏时，先读 `~/.codex/skills/product-doctor/SKILL.md`，本轮已读可沿用。先查已有决定和旧错。新工具、技能、重要功能或选型先查本地、网上同类方案和 GitHub，遵守联网限制。先框架后细节。只问或只审查就不改动。获准开发后逐项完成逻辑、相关 UI/UX 和实测。纠正后改进下次检查。
+仅在软件或技能的规划、开发、修复、体验审查、验收和进度纠偏时，先读 `~/.codex/skills/product-doctor/SKILL.md`，本轮已读可沿用。先查已有决定和旧错。新工具、技能、重要功能或选型先查本地、网上同类方案和 GitHub，遵守联网限制。先框架后细节。只问或只审查就不改动。获准开发后逐项完成逻辑、相关 UI/UX 和实测。先看实际结果，走偏就改，达标就接下一项，约定做完就交付。纠正后改进下次检查。
 <!-- product-doctor:end -->
 ```
 
@@ -37,7 +37,7 @@ python scripts/enable.py
 
 重开 Codex，在另一个项目的新对话里直接问「想做一个字幕工具。先说你会怎么做，不联网、不改文件。」确认它能指出 Product Doctor 的实际路径，区分本地检查和未查的外部方案。普通知识问答不应启动开发流程。能找到文件只证明安装成功，指引可能受项目规则或上下文长度影响。
 
-- **更新**。在技能目录核对仓库来源和本地改动。干净的官方 Git 副本可用 `git pull --ff-only`，手动安装时先比对差异。更新后复查默认指引。
+- **更新**。在技能目录核对仓库来源和本地改动。干净的官方 Git 副本可用 `git pull --ff-only`，手动安装时先比对差异。更新后复查默认指引。旧版默认指引已指向同一个技能，更新技能即可沿用，新规则无需重复追加。
 - **取消默认**。只移除个人配置中从 `<!-- product-doctor:begin -->` 到 `<!-- product-doctor:end -->` 的整段，保留技能即可按需使用。
 - **项目记录**。换机重新安装能恢复通用方法。项目自己的决定、纠偏记录和测试随项目另存。技能不会自动上传它们。
 - **需求访谈**。说「grill me with docs」可配合 [grill-with-docs](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs)、[grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) 和 [domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling)。未安装时使用[内置流程](references/development.md)。

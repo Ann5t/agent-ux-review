@@ -2,10 +2,12 @@
 import argparse
 import os
 from pathlib import Path
+import re
 import sys
 
 START = "<!-- product-doctor:begin -->"
 END = "<!-- product-doctor:end -->"
+PRIORITY = "先看实际结果，走偏就改，达标就接下一项，约定做完就交付。"
 
 
 def guidance(skill):
@@ -14,9 +16,24 @@ def guidance(skill):
         f"仅在软件或技能的规划、开发、修复、体验审查、验收和进度纠偏时，先读 `{skill}`，本轮已读可沿用。"
         "先查已有决定和旧错。新工具、技能、重要功能或选型先查本地、网上同类方案和 GitHub，遵守联网限制。"
         "先框架后细节。只问或只审查就不改动。获准开发后逐项完成逻辑、相关 UI/UX 和实测。"
-        "纠正后改进下次检查。\n"
+        f"{PRIORITY}纠正后改进下次检查。\n"
         f"{END}\n"
     )
+
+
+def in_fence(text):
+    """A rule inside a Markdown example would not be active guidance."""
+    fence = ""
+    for line in text.splitlines():
+        match = re.match(r" {0,3}(`{3,}|~{3,})(.*)", line)
+        if not match:
+            continue
+        marker, rest = match.groups()
+        if not fence:
+            fence = marker
+        elif marker.startswith(fence) and not rest.strip():
+            fence = ""
+    return bool(fence)
 
 
 def configure(root, home, codex, apply=False):
@@ -43,9 +60,15 @@ def configure(root, home, codex, apply=False):
     data = target.read_bytes() if target.exists() else b""
     old = data.decode("utf-8-sig").replace("\r\n", "\n")
     configured = START in old or END in old
-    if configured and not (old.count(START) == old.count(END) == 1 and rule.rstrip() in old):
+    before = old.partition(START)[0]
+    if in_fence(before) or (configured and before and not before.endswith("\n")):
+        raise ValueError(f"{target} 的指引位置有歧义，请核对代码示例和独立段落")
+    # Earlier installations already load the updated skill. Never rewrite their guidance.
+    accepted = (rule.rstrip(), rule.replace(PRIORITY, "").rstrip())
+    active = next((block for block in accepted if block in old), None)
+    if configured and not (old.count(START) == old.count(END) == 1 and active):
         raise ValueError(f"{target} 中已有不同的规则，请对照 INSTALL.md 手动合并")
-    other = old.replace(rule.rstrip(), "").replace("\\", "/").casefold()
+    other = (old.replace(active, "") if active else old).replace("\\", "/").casefold()
     if "product-doctor/skill.md" in other or "develop-software/skill.md" in other:
         raise ValueError(f"{target} 中已有开发指引，请保留自定义内容并手动合并")
     if configured:

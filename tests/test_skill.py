@@ -46,6 +46,36 @@ class SetupTest(unittest.TestCase):
         self.enable()
         self.assertEqual(data, self.rule.read_bytes())
 
+    def test_previous_default_still_routes_without_rewriting(self):
+        self.codex.mkdir()
+        data = (
+            "# personal instructions\r\n<!-- product-doctor:begin -->\r\n"
+            "仅在软件或技能的规划、开发、修复、体验审查、验收和进度纠偏时，先读 `~/.agents/skills/product-doctor/SKILL.md`，本轮已读可沿用。先查已有决定和旧错。新工具、技能、重要功能或选型先查本地、网上同类方案和 GitHub，遵守联网限制。先框架后细节。只问或只审查就不改动。获准开发后逐项完成逻辑、相关 UI/UX 和实测。纠正后改进下次检查。\r\n"
+            "<!-- product-doctor:end -->\r\n# more instructions"
+        ).encode("utf-8-sig")
+        self.rule.write_bytes(data)
+        self.enable()
+        self.enable("--apply")
+        self.assertEqual(self.rule.read_bytes(), data)
+        for changed in (data.replace(b"UI/UX", b"custom"), data + b"\nproduct-doctor/SKILL.md"):
+            with self.subTest():
+                self.rule.write_bytes(changed)
+                self.enable("--apply", expected=2)
+                self.assertEqual(self.rule.read_bytes(), changed)
+
+    def test_documented_example_is_not_active_guidance(self):
+        self.enable("--apply")
+        rule = self.rule.read_bytes()
+        for fence in (b"```", b"~~~~"):
+            for data in (fence + b"markdown\n" + rule + fence, b"# draft\n" + fence):
+                with self.subTest(data=data[:12]):
+                    self.rule.write_bytes(data)
+                    self.enable(expected=2)
+                    self.enable("--apply", expected=2)
+                    self.assertEqual(self.rule.read_bytes(), data)
+            self.rule.write_bytes(fence + b"\nother\n" + fence + b"\n" + rule)
+            self.enable()
+
     def test_preserve_other_guidance_and_respect_override(self):
         self.codex.mkdir()
         self.rule.write_bytes(b"untouched")
@@ -82,7 +112,7 @@ class SetupTest(unittest.TestCase):
         self.enable("--apply", expected=2)
         self.assertFalse(self.rule.exists())
         (self.codex / "skills").rename(self.codex / "inactive")
-        for name in ("review.md", "lessons.md", "corrections.md"):
+        for name in ("development.md", "review.md", "lessons.md", "corrections.md"):
             with self.subTest(name=name):
                 ref = self.skills / NAME / "references" / name
                 missing = self.skills / NAME / "missing"
