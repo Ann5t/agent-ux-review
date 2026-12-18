@@ -113,7 +113,7 @@ class SetupTest(unittest.TestCase):
         self.assertFalse(self.rule.exists())
         (self.codex / "skills").rename(self.codex / "inactive")
         for name in ("development.md", "review.md", "lessons.md", "corrections.md",
-                     "verified-push.md"):
+                     "verified-push.md", "github-writing.md"):
             with self.subTest(name=name):
                 ref = self.skills / NAME / "references" / name
                 missing = self.skills / NAME / "missing"
@@ -161,6 +161,7 @@ class SetupTest(unittest.TestCase):
                 self.assertIn(prefix + "references/github-build-or-reuse/LICENSE", z.namelist())
                 self.assertIn(prefix + "scripts/verified_push.py", z.namelist())
                 self.assertIn(prefix + "references/verified-push.md", z.namelist())
+                self.assertIn(prefix + "references/github-writing.md", z.namelist())
                 self.assertFalse(any(name.endswith(("/verified-push.json", "/sync.json"))
                                      for name in z.namelist()))
                 for name in z.namelist():

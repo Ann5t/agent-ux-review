@@ -6,13 +6,13 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent
 NAME = "product-doctor"
-VERSION = "0.7.0"
+VERSION = "0.7.1"
 FILES = (
     "SKILL.md", "INSTALL.md", "agents/openai.yaml", "scripts/enable.py",
     "scripts/sync_lessons.py", "references/corrections.md", "references/lessons.md",
     "scripts/verified_push.py", "references/verified-push.md",
     "references/development.md", "references/verification.md", "references/review.md",
-    "references/integrations.md", "references/walkthrough.md",
+    "references/integrations.md", "references/walkthrough.md", "references/github-writing.md",
     "references/github-build-or-reuse/github-evidence.md",
     "references/github-build-or-reuse/LICENSE", "references/github-build-or-reuse/NOTICE.md",
 )

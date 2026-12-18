@@ -1,22 +1,56 @@
-# Product Doctor
+<h1 align="center">
+  <img src="assets/product-doctor.svg" width="408" alt="戴着听诊器的终端"><br>
+  Product Doctor
+</h1>
 
-Product Doctor 是一个 Codex 技能。开发前先查已有方案，开发中优先解决影响使用的问题，约定的任务验收通过就交付。
+<p align="center">
+  <strong>Codex 开发技能</strong><br>
+  查找现成方案，实测功能，核对文档。
+</p>
 
-| 直接对 Codex 说 | 它会怎么做 |
-| --- | --- |
-| 想做字幕工具，先看看有没有现成的。 | 查本地、同类产品和 GitHub，说明能复用什么。 |
-| 按定好的方案做完导出功能。 | 实现逻辑、适配界面，实测导出和失败恢复。 |
-| 验证通过后交到 GitHub。 | 已开启[自动交付](INSTALL.md#git-自动交付)时，提交本次改动、推送开发分支、合入 `main` 并核对远端。 |
-| 继续做完，明早看结果。 | 看实际结果，走偏就改，达标就接下一项。全部通过可提前交付。 |
-| 报告生成了却找不到，只查原因。 | 沿操作路径找出卡点，给出证据和复测方法。 |
-| 上次修过的问题又出现了，帮我修好。 | 复现旧错，修复后补上回归测试或项目检查。 |
+<p align="center">
+  <a href="#安装">安装</a> · <a href="#使用">使用示例</a> · <a href="INSTALL.md">配置</a> · <a href="CHANGELOG.md">更新记录</a>
+</p>
 
-Git 自动交付和[通用经验同步](INSTALL.md#通用经验同步)默认都关闭，分别由用户决定是否开启。通用经验只同步经脱敏、去重和验证的检查，不带项目资料。
+## 安装
 
-## 安装或换机
+复制给 Codex，装好后新开会话。
 
-把这句话发给 Codex，完成后重开会话。
+```text
+请安装 Ann5t/product-doctor。
+使用 GitHub 上的 main 分支，
+按 INSTALL.md 设为开发默认技能。
+保留现有配置并验证。
+```
 
-> 请从 https://github.com/Ann5t/product-doctor 安装 Product Doctor，按 INSTALL.md 设为软件开发默认技能，保留已有配置并验证。
+使用[安装包](https://github.com/Ann5t/product-doctor/releases)请看对应版本的说明。
 
-[按需调用与更新](INSTALL.md) · [走查示例](references/walkthrough.md) · [更新记录](CHANGELOG.md)
+## 使用
+
+设为默认后，直接在项目里描述任务。
+
+**接着开发**
+
+> 上次说好的功能，接着做完吧。
+
+Codex 会核对已经做完的部分，优先解决影响使用的问题。每做完一项就验收，再接着做下一项。
+
+**修复问题**
+
+> 导出的 PDF 少了末页，帮我修好。
+
+Codex 会先复现问题。修好后，用原文件重新导出，打开 PDF 核对末页。
+
+**只做检查**
+
+> 对照这次改动检查 README，只列问题。
+
+Codex 会列出过时的步骤和依据，保留原文件。
+
+按需调用时，在请求前加 `$product-doctor`。
+
+---
+
+[自动交付](INSTALL.md#git-自动交付)和[经验同步](INSTALL.md#通用经验同步)默认关闭，需分别授权。
+
+[开发流程](references/development.md) · [写作与排版](references/github-writing.md) · [走查示例](references/walkthrough.md)

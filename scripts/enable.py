@@ -50,7 +50,7 @@ def configure(root, home, codex, apply=False):
     if not (root / "scripts/verified_push.py").is_file() or not all(
         (root / "references" / name).is_file()
         for name in ("development.md", "review.md", "verification.md",
-                     "lessons.md", "corrections.md", "verified-push.md")
+                     "lessons.md", "corrections.md", "verified-push.md", "github-writing.md")
     ):
         raise ValueError("技能资料缺失，请先补齐安装目录")
     skill = locations[matches[0].parent.parent] + "/skills/product-doctor/SKILL.md"
