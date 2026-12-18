@@ -1,0 +1,45 @@
+# 安装、更新与验证
+
+安装后可用 `$product-doctor` 点名调用。用户要求设为默认时，再把一段指引追加到用户级配置。两步都不需要管理员权限。
+
+## 1. 安装一次
+
+先查 `~/.agents/skills/product-doctor` 与 `$CODEX_HOME/skills/product-doctor`。未设置 `CODEX_HOME` 时使用 `~/.codex`。已有一份就沿用其目录。若有多个副本，先确定使用哪份，保留用户修改。
+
+首次安装可让 Codex 使用 Git。以下命令适用于 PowerShell、macOS 和 Linux，使用默认的 Codex 主目录。自定义了 `CODEX_HOME` 时，把目标路径改为其下的 `skills/product-doctor`。
+
+```sh
+git clone https://github.com/Ann5t/product-doctor.git "$HOME/.codex/skills/product-doctor"
+```
+
+也可将独立技能包 `product-doctor.zip` 解压到 `~/.codex/skills/`。压缩包已含 `product-doctor/` 目录，确认其下直接有 [SKILL.md](SKILL.md) 和 `references/`。重开 Codex，在新对话中输入 `$product-doctor 报告生成后找不到，帮我定位，先别改。`
+
+## 2. 设为开发默认（可选）
+
+用户明确要求默认启用时，进入上一步的技能目录，先检查 [脚本](scripts/enable.py)，用 Python 3 运行以下命令。系统只提供 `python3` 时换用该命令。
+
+```sh
+python scripts/enable.py --apply
+python scripts/enable.py
+```
+
+脚本只在用户级 `AGENTS.md` 末尾追加一段指引。有非空 `AGENTS.override.md` 时使用该文件。重复执行不重复追加。遇到不同的旧规则时保留原文件，对照现有内容合并。不要覆盖其他指引。只安装插件时不运行此脚本。
+
+没有 Python 时，手动追加下段文字，换成实际安装路径。有旧版 `develop-software` 指引时，合并为一段，保留自定义约定，只留一个开发入口。
+
+```markdown
+<!-- product-doctor:begin -->
+仅在软件或技能的规划、开发、修复、体验审查、验收和进度纠偏时，先读 `~/.codex/skills/product-doctor/SKILL.md`，本轮已读可沿用。先查已有决定和旧错。新工具、技能、重要功能或选型先查本地、网上同类方案和 GitHub，遵守联网限制。先框架后细节。只问或只审查就不改动。获准开发后逐项完成逻辑、相关 UI/UX 和实测。纠正后改进下次检查。
+<!-- product-doctor:end -->
+```
+
+## 3. 验证与维护
+
+重开 Codex，在另一个项目的新对话里直接问「想做一个字幕工具。先说你会怎么做，不联网、不改文件。」确认它能指出 Product Doctor 的实际路径，区分本地检查和未查的外部方案。普通知识问答不应启动开发流程。能找到文件只证明安装成功，指引可能受项目规则或上下文长度影响。
+
+- **更新**。在技能目录核对仓库来源和本地改动。干净的官方 Git 副本可用 `git pull --ff-only`，手动安装时先比对差异。更新后复查默认指引。
+- **取消默认**。只移除个人配置中从 `<!-- product-doctor:begin -->` 到 `<!-- product-doctor:end -->` 的整段，保留技能即可按需使用。
+- **项目记录**。换机重新安装能恢复通用方法。项目自己的决定、纠偏记录和测试随项目另存。技能不会自动上传它们。
+- **需求访谈**。说「grill me with docs」可配合 [grill-with-docs](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs)、[grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) 和 [domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling)。未安装时使用[内置流程](references/development.md)。
+
+[Codex 全局指引](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [技能目录](https://learn.chatgpt.com/docs/build-skills)
