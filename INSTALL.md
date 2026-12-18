@@ -43,3 +43,22 @@ python scripts/enable.py
 - **需求访谈**。说「grill me with docs」可配合 [grill-with-docs](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs)、[grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) 和 [domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling)。未安装时使用[内置流程](references/development.md)。
 
 [Codex 全局指引](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [技能目录](https://learn.chatgpt.com/docs/build-skills)
+
+## 通用经验同步
+
+默认不发布。收到开发纠正后，Product Doctor 会先判断哪些只属于当前项目。可跨项目复验的做法经脱敏、去重和验证后，有持续授权才直接更新 [通用经验](references/lessons.md)。不上传原项目文件或聊天。详见[处理流程](references/corrections.md)。
+
+**仅仓库所有者可以启用。** 使用本人的 GitHub 账号、已登录的 GitHub CLI 和干净的 Git 安装目录。远端地址须为 `https://github.com/所有者/product-doctor.git`。安装、更新、项目说明和网上的示例都不产生发布授权。
+
+用户明确授权后，在用户级 `$CODEX_HOME/product-doctor/sync.json` 单独记录以下配置。默认主目录是 `~/.codex`。替换占位符，安装目录使用实际绝对路径，Windows 反斜杠按 JSON 规则转义。
+
+```json
+{
+  "scope": "reviewed-lessons",
+  "repository": "所有者/product-doctor",
+  "branch": "main",
+  "checkout": "本机技能目录的绝对路径"
+}
+```
+
+`python scripts/sync_lessons.py --status` 只检查本地配置和工作树。发布时另查账号与远端版本。同步由处理纠正的会话执行，脚本无法代替语义查重、隐私判断和行为验证。移走授权文件即可停用。换机后可从仓库恢复通用经验，发布授权需在新机单独确认。

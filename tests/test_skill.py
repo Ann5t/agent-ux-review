@@ -1,6 +1,7 @@
 """Offline checks. Run from the repository root with python -B -m unittest discover -s tests."""
 import json
 import os
+import posixpath
 from pathlib import Path
 import re
 import subprocess
@@ -81,9 +82,14 @@ class SetupTest(unittest.TestCase):
         self.enable("--apply", expected=2)
         self.assertFalse(self.rule.exists())
         (self.codex / "skills").rename(self.codex / "inactive")
-        (self.skills / NAME / "references/review.md").rename(self.skills / NAME / "missing")
-        self.enable("--apply", expected=2)
-        self.assertFalse(self.rule.exists())
+        for name in ("review.md", "lessons.md", "corrections.md"):
+            with self.subTest(name=name):
+                ref = self.skills / NAME / "references" / name
+                missing = self.skills / NAME / "missing"
+                ref.rename(missing)
+                self.enable("--apply", expected=2)
+                self.assertFalse(self.rule.exists())
+                missing.rename(ref)
 
     def test_preserve_conflicts(self):
         self.codex.mkdir()
@@ -130,7 +136,9 @@ class SetupTest(unittest.TestCase):
                     for link in re.findall(r"\]\(([^)]+)\)", text):
                         target = link.partition("#")[0]
                         if target and "://" not in target:
-                            self.assertIn((Path(name).parent / target).as_posix(), z.namelist())
+                            path = posixpath.normpath(posixpath.join(posixpath.dirname(name), target))
+                            self.assertTrue(path.startswith(prefix))
+                            self.assertIn(path, z.namelist())
 
 
 if __name__ == "__main__":

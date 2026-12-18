@@ -1,6 +1,6 @@
 interface:
   display_name: "Product Doctor"
-  short_description: "开发前查复用，交付前走通用户任务，把重复错误变成可复验的检查"
+  short_description: "开发前查复用，交付前走通用户任务，把纠正变成可复用的检查"
   default_prompt: "用 $product-doctor 核对当前任务、已有方案和旧教训，按授权范围推进，说明验证结果和剩余问题。"
 
 policy:
