@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent
 NAME = "product-doctor"
-VERSION = "0.7.1"
+VERSION = "0.7.2"
 FILES = (
     "SKILL.md", "INSTALL.md", "agents/openai.yaml", "scripts/enable.py",
     "scripts/sync_lessons.py", "references/corrections.md", "references/lessons.md",
