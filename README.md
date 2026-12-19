@@ -57,6 +57,6 @@ Codex 会从读者看到的首页重新走一遍，找出容易犹豫的地方�
 
 ---
 
-[自动交付](INSTALL.md#git-自动交付)和[经验同步](INSTALL.md#通用经验同步)默认关闭，需分别授权。
+[推送源码](INSTALL.md#git-自动交付)、[发布安装包](INSTALL.md#github-自动发版)和[同步经验](INSTALL.md#通用经验同步)默认关闭，可以分别开启。发版可选预览版或正式版。
 
 [开发流程](references/development.md) · [写作与排版](references/github-writing.md) · [走查示例](references/walkthrough.md)

@@ -48,7 +48,7 @@ python scripts/enable.py
 
 ## Git 自动交付
 
-默认关闭。开启后，当前会话在受托开发或修复验证通过时，自动提交相关改动、推送对应的 GitHub 开发分支、合入 `main` 并回读两个分支。只读、暂停或限于本地时不触发。当次要求可缩小范围，例如「这次只推开发分支」。没有后台任务，不自动发布安装包。详见[交付流程](references/verified-push.md)。
+默认关闭。开启后，当前会话在受托开发或修复验证通过时，自动提交相关改动、推送对应的 GitHub 开发分支、合入 `main` 并回读两个分支。只读、暂停或限于本地时不触发。当次要求可缩小范围，例如「这次只推开发分支」。没有后台任务。只开这个选项不会发布安装包。详见[交付流程](references/verified-push.md)。
 
 可以直接告诉 Codex「只为我的 owner/repo 开启 Git 自动交付」，或「为所有受托的 GitHub 项目开启 Git 自动交付」。仅在用户明确选择范围后，从已安装且信任的 Product Doctor 目录执行对应命令。也可自行运行下表中的单条命令。
 
@@ -64,6 +64,24 @@ python scripts/enable.py
 交付需要 Python 3.9 或更高版本，以及有相应 GitHub 读写权限的 Git，支持常规 HTTPS 和 SSH 远端。快进已有的 `main` 还需登录 [GitHub CLI](https://cli.github.com/)，使用[更新已有引用的接口](https://docs.github.com/en/rest/git/refs#update-a-reference)。脚本不存凭据。受保护分支按项目审核要求处理。
 
 若使用过独立版 verified-push，先核对用户是否同意迁移。启用并验证新入口后，备份旧技能及个人指令，只移除被替代的旧入口，保留其他自定义规则。内置开关不改变旧指令，两个入口不应同时生效。
+
+## GitHub 自动发版
+
+**默认关闭。** 可以告诉 Codex「为 owner/repo 开启自动发预览版」，也可以指定全部受托项目。开启后，受托开发交付了可分发的新软件包或技能时，Codex 会在当前会话核对 `main`、版本、说明和附件，从草稿发布并回读下载结果。只推源码、只审查、仅文档或站点改动、内部测试、暂停和本地任务不会触发。某次说「这次不要发版」即可跳过。
+
+只在本人明确选择范围后，从信任的已安装技能目录执行。需 Python 3.11+、Git 和已登录的 GitHub CLI。可在同一条启用命令中列出多个仓库。
+
+| 操作 | 命令 |
+| --- | --- |
+| 只查状态 | `python scripts/verified_release.py --status` |
+| 只为一个项目开预览版 | `python scripts/verified_release.py --enable owner/repo` |
+| 为全部受托项目开预览版 | `python scripts/verified_release.py --enable all` |
+| 只为指定项目开正式版 | `python scripts/verified_release.py --enable owner/repo --channel stable` |
+| 关闭 | `python scripts/verified_release.py --disable` |
+
+预览版会标为 Pre-release，保留原来的 Latest。正式版会更新 Latest，必须明确选择。要改范围或通道，先关闭再开启。用户级 `$CODEX_HOME/product-doctor/verified-release.json` 绑定安装目录，默认位置是 `~/.codex/product-doctor/`。同路径升级保留设置，换机或移动安装后需重新授权。状态码 0 表示开启，1 表示关闭，2 表示配置异常。撤销不删除已发布版本。
+
+发版只允许在已验收的远端 `main` 提交上创建新标签和 GitHub Release。它不会推送源码、改写旧版本、部署网站、上传到应用商店或启用其他授权。没有后台任务。详见[发版检查与恢复](references/verified-release.md)。
 
 ## 通用经验同步
 

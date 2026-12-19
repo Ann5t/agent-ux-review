@@ -41,6 +41,6 @@
 
 只审查就给证据和改写建议。获准开发或维护文档时，把范围内的说明一起修好。只允许改一个文件时不夹带其他文件。不要改写已推送的提交来润色文字。
 
-推送代码的授权不包含仓库改名、修改远端简介、打标签、发布或改写 Release、发送公告。已有对应授权就执行并回读，否则给出可直接使用的草稿。改名前核对安装地址、依赖引用、网站和工作流。推送不等于发布新版本。
+推送代码的授权不包含仓库改名、修改远端简介、打标签、发布或改写 Release、发送公告。各项操作按对应授权执行并回读。新建 Release 也可使用[独立发版授权](verified-release.md)，仅限该流程。没有对应授权时只给出草稿。改名前核对安装地址、依赖引用、网站和工作流。推送不等于发布新版本。
 
 参考 [GitHub 的 README 指南](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)、[GitHub 排版](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github)、[readme-craft](https://github.com/youlaitech/youlai-skills/blob/master/skills/readme-craft/SKILL.md)、[中文技术文档写作风格指南](https://github.com/ruanyf/document-style-guide/blob/master/docs/text.md)和 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)。

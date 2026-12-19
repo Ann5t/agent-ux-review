@@ -19,16 +19,21 @@ class Stop(Exception):
     """An actionable refusal without echoing private remote URLs or Git output."""
 
 
-def policy_file():
+def user_file(filename):
     home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").expanduser()
-    path = home / "product-doctor/verified-push.json"
+    path = home / "product-doctor" / filename
     if (not home.is_absolute() or path.is_symlink() or path.parent.is_symlink()
+            or getattr(path.parent, "is_junction", lambda: False)()
             or (path.exists() and not path.is_file())):
-        raise Stop("请检查用户级 Codex 目录和 Git 交付授权文件，不能使用相对路径或链接")
+        raise Stop("请检查用户级 Codex 目录和授权文件，不能使用相对路径或链接")
     return path
 
 
-def policy(repos):
+def policy_file():
+    return user_file("verified-push.json")
+
+
+def repositories(repos):
     if repos != "all":
         if not isinstance(repos, list) or not repos or any(
             not isinstance(name, str) or not re.fullmatch(REPO, name)
@@ -36,7 +41,11 @@ def policy(repos):
         ):
             raise Stop("请明确指定 all 或 GitHub 仓库名，如 owner/repo，不带 .git")
         repos = sorted({name.lower() for name in repos})
-    return dict(scope="verified-push", branch=MAIN, checkout=str(ROOT), repositories=repos)
+    return repos
+
+
+def policy(repos):
+    return dict(scope="verified-push", branch=MAIN, checkout=str(ROOT), repositories=repositories(repos))
 
 
 def read_policy():
@@ -109,10 +118,7 @@ def update_main(root, repo, commit):
         f"repos/{repo}/git/refs/heads/main", "-f", f"sha={commit}", "-F", "force=false", "--silent")
 
 
-def repository(root, remote):
-    cfg = read_policy()
-    if not cfg:
-        raise Stop("未授权 Git 自动交付")
+def repository_name(root, remote):
     if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", remote):
         raise Stop("请直接指定已配置的远端名")
     if Path(git(root, "rev-parse", "--show-toplevel")).resolve() != root:
@@ -129,7 +135,14 @@ def repository(root, remote):
         repos.add(name)
     if len(repos) != 1:
         raise Stop("读取与推送的仓库不一致")
-    name = repos.pop()
+    return repos.pop()
+
+
+def repository(root, remote):
+    cfg = read_policy()
+    if not cfg:
+        raise Stop("未授权 Git 自动交付")
+    name = repository_name(root, remote)
     if cfg["repositories"] != "all" and name not in cfg["repositories"]:
         raise Stop("该仓库未在 Git 交付授权范围内")
     return name
